@@ -69,7 +69,7 @@
         <div class="article-body">
           <h2>Marching Cube</h2>
           <p>
-            Marching cubes is a method from a mesh to create a scalar field
+            Marching cubes is a method to create mesh from a scalar field
             (function from R^3 to R), with boundary at f = 0.
           </p>
 
@@ -176,8 +176,8 @@
             a native tetrahedra space tesselation. 
           </p>
 
-          <img
           <figure class="article-figure">
+            <img
               src="marching-simplex-img/ms-tesselation.gif"
               alt="Space tesselation"
             />
@@ -186,12 +186,20 @@
             </figcaption>
           </figure>
 
-
           <p>
-            Code slightly more complex as we now need to sample on a
-            body-centered cubic (BCC) latice (notice the sample point inside
-            each voxel which was not present before).
+            We get additional complexity because we now need to also sample at the center of each cubic cell, which corresponds to a body-centered cubic (BCC) lattice. But the lookup table remains as short as the marching tetrahedrons. 
           </p>
+
+          <figure class="article-figure">
+            <img
+              src="marching-simplex-img/ms-sphere-resolution.gif"
+              alt="'Marching Simplex' on a sphere ."
+            />
+            <figcaption>
+              "Marching Simplex" resolution on a sphere from a 3<sup>3</sup> to a 125<sup>3</sup> BCC grid.  
+            </figcaption>
+          </figure>
+
           <p>
             After small research when writing this post, I discovered I was not
             the first coming up with the idea as it was described in "A new
