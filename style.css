@@ -531,3 +531,30 @@ h2 {
   margin: 0;
   min-width: 0;
 }
+
+.article-table-wrapper {
+  margin: 30px 0;
+  border: 1px solid var(--border);
+  width: fit-content;
+}
+
+.article-table {
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.article-table th,
+.article-table td {
+  padding: 3px 15px;
+  text-align: left;
+}
+
+.article-table thead {
+  background: var(--surface-hover);
+}
+
+.article-table td {
+  color: var(--text);
+  border-top: 1px solid var(--border);
+}
