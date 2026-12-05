@@ -558,3 +558,30 @@ h2 {
   color: var(--text);
   border-top: 1px solid var(--border);
 }
+
+.article-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.article-title a {
+  display: flex;
+  align-items: center;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.article-title a:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.article-title img {
+  width: 20px;
+  height: 20px;
+  filter: none;
+}
+
+:root[data-theme="light"] .article-title img {
+  filter: invert(1);
+}

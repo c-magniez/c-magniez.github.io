@@ -20,10 +20,11 @@
         <div class="nav-links" id="nav-links">
           <a href="../index.html">Home</a
           ><a href="../projects/index.html" aria-current="page">Projects</a
-          ><a href="../research/index.html">Research</a><a href="../about.html">About</a>
+          ><a href="../research/index.html">Research</a
+          ><a href="../about.html">About</a>
         </div>
         <div class="nav-actions">
-          <a class="icon-link" href="https://github.com/" aria-label="GitHub"
+          <a class="icon-link" href="https://github.com/c-magniez/" aria-label="GitHub"
             ><img src="../img/github.svg" alt=""
           /></a>
           <a
@@ -54,11 +55,21 @@
     <main class="container page-content">
       <article class="article">
         <p class="eyebrow"><a href="index.html">Projects</a> / Posts</p>
-        <h1>Marching Simplex</h1>
+        <div class="article-title">
+          <h1>Marching Simplex</h1>
+          <a
+            href="https://github.com/c-magniez/c-magniez/marching-simplex"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="View source code on GitHub"
+            title="View source code on GitHub"
+          >
+            <img src="../img/github.svg" alt="" />
+          </a>
+        </div>
         <p class="lead">
           An intent to improve the Marching Cube algorithm gone wrong.
         </p>
-
         <figure class="article-figure">
           <img
             src="marching-simplex-img/weird-blob.gif"
@@ -69,8 +80,9 @@
         <div class="article-body">
           <h2>Marching Cube</h2>
           <p>
-            Marching cubes is a method to create mesh from a scalar field
-            (function from R^3 to R), with boundary at f = 0.
+            Marching cube is an algorithm to create a mesh made of triangles
+            from a scalar field, where 'inside' is when the scalar field is
+            negative and 'outside' otherwise.
           </p>
 
           <figure class="article-figure">
@@ -79,20 +91,17 @@
               alt="A 3D sphere with its scalar field formula transformed into a mesh."
             />
             <figcaption>
-              Marching Cube algorithm turns a scalar field into a mesh.
+              Scalar field of a sphere (left) turned into a triangular mesh
+              (right) using the Marching Cube algorithm.
             </figcaption>
           </figure>
 
           <p>
-            Also notorious for being the first "software patent" which is a
-            concept out of reach for me. Usage in video game for dynamic terrain
-            : children of tomorrow, no man's sky. understood how it could work.
-          </p>
-          <p>
-            Idea is the following : evaluate the scalar field at each corner of
-            a cube, to determine which corner is inside/outside the field, and
-            given the possibility instantiate on of the many triangles
-            correctly.
+            Its fundamental idea is evaluating the scalar field at each corner
+            of a cube, to determine which corners are inside and which are
+            outside. This can yield 15 different inside/outside patterns, taking
+            into account symmetries, corresponding to the precomputed triangles
+            configurations by Marching Cube.
           </p>
 
           <figure class="article-figure">
@@ -105,7 +114,10 @@
             </figcaption>
           </figure>
 
-          <p>Increasing resolution of the grid : more precision.</p>
+          <p>
+            Then increasing the resolution of the grid and repeating the process
+            allow for a better approximation of the scalar field.
+          </p>
 
           <figure class="article-figure">
             <img
@@ -118,12 +130,37 @@
             </figcaption>
           </figure>
 
+          <p>
+            This algorithm is also notorious for being the first
+            <a
+              href="https://github.com/c-magniez/c-magniez/marching-simplex"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              'software patent'
+            </a>
+            which is a concept that have always been out of reach for me. Its usage
+            in video game is very common especially for dynamic terrain or for destructible elements such as in
+            <a
+              href="https://www.youtube.com/watch?v=6LLbxx0zgMY"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              The Tomorrow Children
+            </a>. 
+          </p>
+
           <h2>Marching Tetrahedra</h2>
           <p>
-            Many edge cases, especially two equivalent dispositions, solved by
-            dual contouring, but causes other issues. So an alternative is
-            tetrahedrons because there are less possibilities and was not
-            patented.
+            Marching Cube has many edge cases, such as ambiguous triangle dispositions, which can be solved by 
+            <a
+              href="https://jojendersie.de/dual-contouring/"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              Dual Contouring
+            </a>
+            , which in turn can causes other issues. Also the lookup table for the triangle configurations is quite large, thus <b>Marching Tetrahedra</b> emerged as an alternative, also as a way to circumvent the patent at the time. A tetrahedra has less vertices thus on 3 inside/outside triangles configurations.
           </p>
 
           <figure class="article-figure">
@@ -132,12 +169,12 @@
               alt="3 configurations for Marching Tetrahedra."
             />
             <figcaption>
-              3 possible configurations for a single Marching Tetrahedra cell.
+              3 possible configurations for a single Marching Tetrahedra cell, generating either 0, 1 or 2 triangles.
             </figcaption>
           </figure>
 
           <p>
-            Placed also in a grid, usually 6 per cubes but also 5 per cubes.
+            To make the tetrahedrons cover the 3D space, they are usually placed inside a cubic grid, usually 6 or 5 per cubic cells.
           </p>
 
           <div class="article-image-row">
@@ -163,21 +200,18 @@
           </div>
 
           <p>
-            Smaller lookup table, but more now 19 edges per cubes vs previous
-            12, which is more costly but can provide more resolution, it's a
-            trade-off, I personnaly don't really like its generated mesh, tends
-            to produce much more faces than marching cube for not so much
+            This way, the scalar field samples are performed at the same spots as Marching Cube, while using a smaller triangles lookup table. Though I personally don't really like its generated mesh, tends to produce much more faces than marching cube for not so much
             improved precision. [image marching tetrahedrons]
           </p>
 
           <figure class="article-figure">
             <img
               src="marching-simplex-img/mt-comparisons-full.png"
-              alt="Marching Cubes / Marching Tetrahedra"
+              alt="Marching Cube / Marching Tetrahedra"
             />
             <figcaption>
-              Marching Cubes / Marching Tetrahedra for Sphere, Cube and Cone
-              with 30<sup>3</sup> samples.
+              Marching Cube / Marching Tetrahedra for Sphere, Cube and Cone with
+              30<sup>3</sup> samples.
             </figcaption>
           </figure>
 
@@ -274,7 +308,7 @@
                   <td>149k</td>
                 </tr>
                 <tr>
-                  <td>Marching Cubes</td>
+                  <td>Marching Cube</td>
                   <td>125<sup>3</sup></td>
                   <td>53k</td>
                 </tr>
@@ -323,7 +357,7 @@
                   <td>113k</td>
                 </tr>
                 <tr>
-                  <td>Marching Cubes</td>
+                  <td>Marching Cube</td>
                   <td>40<sup>3</sup></td>
                   <td>53k</td>
                 </tr>
@@ -353,11 +387,13 @@
 
           <p>
             After small research when writing this post, I discovered I was not
-            the first coming up with the idea as it was described in "A new
-            tetrahedral tesselation scheme for isosurface generation", and also
-            later described in "Isosurfaces on Optimal Regular Samples" which
-            clearly points at the limitations of BCC (but would have saved me
-            the pleasure implementing it on GPU).
+            the first coming up with the idea as it was described in
+            <a href="#ref-chan1998"
+              >A new tetrahedral tesselation scheme for isosurface generation </a
+            >, and also later described in
+            <a href="#ref-carr2003">Isosurfaces on Optimal Regular Samples</a>
+            which clearly points at the limitations of BCC (but would have saved
+            me the pleasure implementing it on GPU).
           </p>
 
           <figure class="article-figure">
@@ -374,13 +410,13 @@
           <h2>Code</h2>
           <p>
             Still, if you are interested for a GPU Unity Compute Shader Marching
-            Cube, Marching Tetrahedrons and Marching Simplex implementation
-            please check it out!
+            Cube, Marching Tetrahedra and Marching Simplex implementation, please
+            check it out!
           </p>
           <p>
             <a
               target="_blank"
-              href="https://github.com/c-magniez/marching-simplex"
+              href="https://github.com/c-magniez/c-magniez/marching-simplex"
               rel="noopener noreferrer"
             >
               Open on Github ↗
@@ -392,13 +428,25 @@
               src="marching-simplex-img/unity-preview.gif"
               alt="Animated preview of the Unity Project."
             />
-            <figcaption>
-              Preview of the Unity Project.
-            </figcaption>
+            <figcaption>Preview of the Unity Project.</figcaption>
           </figure>
 
           <h2>References</h2>
-          <p>TODO</p>
+          <ol class="article-references">
+            <li id="ref-chan1998">
+              <strong>S. L. Chan and E. O. Purisima</strong>,
+              <em
+                >A new tetrahedral tessellation scheme for isosurface
+                generation</em
+              >, Computers &amp; Graphics, 22(1), 83-90, 1998.
+            </li>
+            <li id="ref-carr2003">
+              <strong>H. Carr, T. Theußl and T. Möller</strong>,
+              <em>Isosurfaces on optimal regular samples</em>, Proceedings of
+              the Joint Eurographics-IEEE TCVG Symposium on Visualization, 2003,
+              pp. 39-48.
+            </li>
+          </ol>
         </div>
       </article>
     </main>
