@@ -61,7 +61,7 @@
         <div class="article-title">
           <h1>Marching Simplex</h1>
           <a
-            href="https://github.com/c-magniez/c-magniez/marching-simplex"
+            href="https://github.com/c-magniez/marching-simplex"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="View source code on GitHub"
@@ -136,7 +136,7 @@
           <p>
             This algorithm is also notorious for being the first
             <a
-              href="https://github.com/c-magniez/c-magniez/marching-simplex"
+              href="https://patents.google.com/patent/US4710876A/"
               rel="noopener noreferrer"
               target="_blank"
             >
@@ -165,7 +165,7 @@
             >
               Dual Contouring
             </a>
-            , which in turn can causes other issues. Also the lookup table for
+            , which in turn can causes other issues. Also the look-up table for
             the triangle configurations is quite large, thus
             <b>Marching Tetrahedra</b> emerged as an alternative, also as a way
             to circumvent the patent at the time. A tetrahedra has less vertices
@@ -212,10 +212,10 @@
 
           <p>
             This way, the scalar field samples are performed at the same spots
-            as Marching Cube, while using a smaller triangles lookup table.
+            as Marching Cube, while using a smaller triangles look-up table.
             Though the tetrahedrons density per cell should provide better
             accuracy, it is not visually obvious and it also tends to produce
-            much more triangles than Marching Cube.
+            much more triangles which is why I prefer Marching Cube.
           </p>
 
           <figure class="article-figure">
@@ -231,9 +231,16 @@
 
           <h2>Marching Simplex</h2>
           <p>
-            The idea is to, instead of forcing ourselves to transform the
-            3D-space tesselation made out of cubes into tetrahedrons, rather use
-            a native tetrahedra space tesselation.
+            Looking at the 5 or 6 tetrahedrons versions of Marching Tetrahedra,
+            one question that can come up is: why always decomposing a
+            <i>cube</i> into tetrahedrons? Indeed, there are other 3D space
+            tesselation than the cubic grid, such as the
+            <a
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://en.wikipedia.org/wiki/Tetragonal_disphenoid_honeycomb"
+              >Tetragonal Disphenoid Honeycomb</a
+            >.
           </p>
 
           <figure class="article-figure">
@@ -254,10 +261,10 @@
           </figure>
 
           <p>
-            We get additional complexity because we now need to also sample at
-            the center of each cubic cell, which corresponds to a body-centered
-            cubic (BCC) lattice. But the lookup table remains as short as the
-            marching tetrahedrons.
+            Of course we get additional complexity because we now need to also
+            sample at the center of each cubic cell, which corresponds to a
+            body-centered cubic (BCC) lattice. But the look-up table remains as
+            short as the usual Marching Tetrahedra.
           </p>
 
           <figure class="article-figure">
@@ -343,8 +350,8 @@
           </div>
 
           <p>
-            Maybe slightly better at capturing details when undersampling but
-            it's no obvious.
+            It might maybe slightly better at capturing details when
+            under-sampling, such as near the Elephant ears, but it's no obvious.
           </p>
 
           <figure class="article-figure">
@@ -413,8 +420,9 @@
               >A new tetrahedral tesselation scheme for isosurface generation </a
             >, and also later described in
             <a href="#ref-carr2003">Isosurfaces on Optimal Regular Samples</a>
-            which clearly points at the limitations of BCC (but would have saved
-            me the pleasure implementing it on GPU).
+            which clearly points at the limitations of BCC approaches (good I
+            didn't know about it or it would have saved me the pleasure
+            implementing it on GPU).
           </p>
 
           <figure class="article-figure">
@@ -437,7 +445,7 @@
           <p>
             <a
               target="_blank"
-              href="https://github.com/c-magniez/c-magniez/marching-simplex"
+              href="https://github.com/c-magniez/marching-simplex"
               rel="noopener noreferrer"
             >
               Open on Github ↗
