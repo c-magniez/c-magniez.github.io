@@ -24,7 +24,10 @@
           ><a href="../about.html">About</a>
         </div>
         <div class="nav-actions">
-          <a class="icon-link" href="https://github.com/c-magniez/" aria-label="GitHub"
+          <a
+            class="icon-link"
+            href="https://github.com/c-magniez/"
+            aria-label="GitHub"
             ><img src="../img/github.svg" alt=""
           /></a>
           <a
@@ -139,20 +142,22 @@
             >
               'software patent'
             </a>
-            which is a concept that have always been out of reach for me. Its usage
-            in video game is very common especially for dynamic terrain or for destructible elements such as in
+            which is a concept that have always been out of reach for me. Its
+            usage in video game is very common especially for dynamic terrain or
+            for destructible elements such as in
             <a
               href="https://www.youtube.com/watch?v=6LLbxx0zgMY"
               rel="noopener noreferrer"
               target="_blank"
             >
-              The Tomorrow Children
-            </a>. 
+              The Tomorrow Children </a
+            >.
           </p>
 
           <h2>Marching Tetrahedra</h2>
           <p>
-            Marching Cube has many edge cases, such as ambiguous triangle dispositions, which can be solved by 
+            Marching Cube has many edge cases, such as ambiguous triangle
+            dispositions, which can be solved by
             <a
               href="https://jojendersie.de/dual-contouring/"
               rel="noopener noreferrer"
@@ -160,7 +165,11 @@
             >
               Dual Contouring
             </a>
-            , which in turn can causes other issues. Also the lookup table for the triangle configurations is quite large, thus <b>Marching Tetrahedra</b> emerged as an alternative, also as a way to circumvent the patent at the time. A tetrahedra has less vertices thus on 3 inside/outside triangles configurations.
+            , which in turn can causes other issues. Also the lookup table for
+            the triangle configurations is quite large, thus
+            <b>Marching Tetrahedra</b> emerged as an alternative, also as a way
+            to circumvent the patent at the time. A tetrahedra has less vertices
+            thus on 3 inside/outside triangles configurations.
           </p>
 
           <figure class="article-figure">
@@ -169,19 +178,21 @@
               alt="3 configurations for Marching Tetrahedra."
             />
             <figcaption>
-              3 possible configurations for a single Marching Tetrahedra cell, generating either 0, 1 or 2 triangles.
+              3 possible configurations for a single Marching Tetrahedra cell,
+              generating either 0, 1 or 2 triangles.
             </figcaption>
           </figure>
 
           <p>
-            To make the tetrahedrons cover the 3D space, they are usually placed inside a cubic grid, usually 6 or 5 per cubic cells.
+            To make the tetrahedrons cover the 3D space, they are usually placed
+            inside a cubic grid, usually 6 or 5 per cubic cells.
           </p>
 
           <div class="article-image-row">
             <figure class="article-figure">
               <img
                 src="marching-simplex-img/mt-decomposition-6-crop.gif"
-                alt="Animation showing the 6 tetrahedras decomposition"
+                alt="Animation showing the 6 tetrahedrons decomposition"
               />
               <figcaption>
                 Decomposition of a cubic cell into 6 tetrahedrons.
@@ -191,7 +202,7 @@
             <figure class="article-figure">
               <img
                 src="marching-simplex-img/mt-decomposition-5-crop.gif"
-                alt="Animation showing the 5 tetrahedras decomposition"
+                alt="Animation showing the 5 tetrahedrons decomposition"
               />
               <figcaption>
                 Decomposition of a cubic cell into 5 tetrahedrons.
@@ -200,8 +211,11 @@
           </div>
 
           <p>
-            This way, the scalar field samples are performed at the same spots as Marching Cube, while using a smaller triangles lookup table. Though I personally don't really like its generated mesh, tends to produce much more faces than marching cube for not so much
-            improved precision. [image marching tetrahedrons]
+            This way, the scalar field samples are performed at the same spots
+            as Marching Cube, while using a smaller triangles lookup table.
+            Though the tetrahedrons density per cell should provide better
+            accuracy, it is not visually obvious and it also tends to produce
+            much more triangles than Marching Cube.
           </p>
 
           <figure class="article-figure">
@@ -218,7 +232,7 @@
           <h2>Marching Simplex</h2>
           <p>
             The idea is to, instead of forcing ourselves to transform the
-            3D-space tesselation made out of cubes into tetrahedras, rather use
+            3D-space tesselation made out of cubes into tetrahedrons, rather use
             a native tetrahedra space tesselation.
           </p>
 
@@ -228,7 +242,14 @@
               alt="Space tesselation"
             />
             <figcaption>
-              3D space tesselation made out of disphenoid tetrahedras.
+              3D space tesselation made out of
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                href="https://en.wikipedia.org/wiki/Disphenoid"
+                >disphenoid</a
+              >
+              tetrahedrons.
             </figcaption>
           </figure>
 
@@ -410,8 +431,8 @@
           <h2>Code</h2>
           <p>
             Still, if you are interested for a GPU Unity Compute Shader Marching
-            Cube, Marching Tetrahedra and Marching Simplex implementation, please
-            check it out!
+            Cube, Marching Tetrahedra and Marching Simplex implementation,
+            please check it out!
           </p>
           <p>
             <a
