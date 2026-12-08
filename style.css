@@ -736,3 +736,94 @@ h2 {
 .experience-links a:hover {
   text-decoration: underline;
 }
+
+.experience-timeline {
+  position: relative;
+  margin: 25px 0 0 10px;
+  padding-left: 28px;
+  border-left: 1px solid var(--border);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 32px;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -37px;
+  top: 7px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--bg);
+}
+
+.timeline-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px 15px;
+}
+
+.timeline-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.timeline-date {
+  color: var(--subtle);
+  white-space: nowrap;
+}
+
+.timeline-company {
+  margin: 3px 0 0;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.timeline-location {
+  margin: 0;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.timeline-description {
+  margin: 10px 0;
+  color: var(--text);
+  line-height: 1.7;
+}
+
+.timeline-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+}
+
+.timeline-tags li {
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .timeline-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 2px;
+  }
+}
