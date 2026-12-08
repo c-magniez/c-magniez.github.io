@@ -602,7 +602,8 @@ h2 {
   width: 150px;
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  border: 1px solid var(--border);
+  border: 2px solid var(--border);
+  border-radius: 5px;
   flex-shrink: 0;
 }
 
@@ -670,7 +671,7 @@ h2 {
   flex-shrink: 0;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 150px) {
   .publication {
     flex-direction: column;
     gap: 14px;
@@ -680,4 +681,58 @@ h2 {
     width: 100%;
     max-width: 320px;
   }
+}
+
+.experience-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-top: 20px;
+  margin-left: 50px;
+}
+
+@media (max-width: 150px) {
+  .experience-list {
+    margin-left: 0;
+  }
+}
+
+.experience-item h3 {
+  margin: 0 0 5px;
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+.experience-venue {
+  margin: 0 0 3px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.experience-location {
+  margin: 0;
+  font-size: 12px;
+  color: var(--subtle);
+  font-style: italic;
+}
+
+.experience-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+}
+
+.experience-links a {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.experience-links a:hover {
+  text-decoration: underline;
 }

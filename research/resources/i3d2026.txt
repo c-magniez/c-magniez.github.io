@@ -1,0 +1,17 @@
+@article{10.1145/3804498,
+    author = {Magniez, Cl{\'e}ment and Zanni, C{\'e}dric},
+    title = {Improving Spatial Domain Repetition of Implicit Surfaces},
+    year = {2026},
+    issue_date = {May 2026},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    volume = {9},
+    number = {1},
+    url = {https://doi.org/10.1145/3804498},
+    doi = {10.1145/3804498},
+    abstract = {Implicit surfaces offer distinct advantages over traditional boundary representations, including infinite resolution, low memory footprint, smooth geometry by construction, and support for non-destructive modeling. In this work, we introduce a method for localizing geometric detail in a way that preserves the mathematical properties required for accurate and efficient rendering using sphere tracing. Our contributions include novel procedural modeling techniques that expand the range of repetition patterns achievable in implicit surfaces; an interpolation-based approach that maintains field correctness while remaining computationally efficient; and a cache-based acceleration strategy that significantly improves the rendering performance of domain-repeated implicit geometries.},
+    journal = {Proc. ACM Comput. Graph. Interact. Tech.},
+    month = may,
+    articleno = {15},
+    numpages = {22}
+}
