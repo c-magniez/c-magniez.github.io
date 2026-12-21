@@ -156,7 +156,6 @@ button {
   padding-bottom: 60px;
 }
 .hero {
-  padding: clamp(90px, 15vw, 170px) 0 110px;
   max-width: 760px;
 }
 .eyebrow {
@@ -1092,4 +1091,33 @@ h2 {
   .lightbox-next {
     right: 0;
   }
+}
+
+.home-banner {
+  position: relative;
+  width: 100vw;
+  height: 140px;
+  margin-left: calc(50% - 50vw);
+  margin-top: 20px;
+  margin-bottom: 20px;
+  background: url("projects/ace-combat-img/ms_01_1.jpg") center 60% / cover no-repeat;
+}
+
+.home-banner::before,
+.home-banner::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 45px;
+}
+
+.home-banner::before {
+  top: 0;
+  background: linear-gradient(to bottom, var(--bg), transparent);
+}
+
+.home-banner::after {
+  bottom: 0;
+  background: linear-gradient(to top, var(--bg), transparent);
 }
